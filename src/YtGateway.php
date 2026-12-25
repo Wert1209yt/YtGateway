@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Wert1209yt;
@@ -378,7 +379,7 @@ final class YtGateway
 
         $proc = proc_open($cmd, [
             1 => ['pipe', 'w'],
-            2 => ['file', '/tmp/yt_mux.log', 'a'],
+            2 => ['file', $_SERVER['DOCUMENT_ROOT'] . '/yt_mux.log', 'a'],
         ], $pipes);
         if (!is_resource($proc)) self::fail(500, 'proc_open failed');
 
